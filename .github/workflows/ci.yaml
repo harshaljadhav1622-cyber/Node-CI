@@ -5,11 +5,6 @@ on:
     branches:
       - master
 
-# GitHub OIDC permissions
-permissions:
-  id-token: write
-  contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,15 +28,14 @@ jobs:
 
       # Step 4: Run Tests
       - name: Run Tests
-        run: npm test --if-present
-
-      # Step 5: Build Application
-      - name: Build Application
-        run: npm run build --if-present
+        run: npm test
 
       # Step 6: Build Docker Image
       - name: Build Docker Image
         run: |
-          docker build -t myapp:${{ github.sha }} .
+          docker build -t node-ci:${{ github.sha }} .
+      # Step 7: Check Docker Images
+      - name: Check docker images
+        run: docker images
 
      
