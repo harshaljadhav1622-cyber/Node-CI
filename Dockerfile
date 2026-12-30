@@ -1,13 +1,14 @@
-From node:22-apline
 
-workdir /app
+FROM node:22-alpine
 
-copy package*.json./
+WORKDIR /app
 
-run npm ci
+COPY package*.json ./
 
-copy . .
+RUN npm ci
 
-expose 3000
+COPY . .
 
-cmd ["npm","start"]
+EXPOSE 3000
+
+CMD ["npm", "start"]
