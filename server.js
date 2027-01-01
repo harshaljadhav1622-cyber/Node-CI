@@ -8,6 +8,9 @@ app.get("/",(req,res)=>{
 app.get("/home",(req,res)=>{
     res.send("Pipeline is Working Euuuu")
 })
+app.get("/pipeline",(req,res)=>{
+    res.send("Pipeline is Working Properly...")
+})
 
 app.listen(3000,"0.0.0.0",()=>{
     console.log("Server Started")
